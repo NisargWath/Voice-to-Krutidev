@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <meta name="theme-color" content="#0d1b2a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <title>Voice to Krutidev</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <!-- UI Language Switcher -->
+        <div class="ui-lang-bar">
+          <span data-i18n="ui_lang_label">UI Language:</span>
+          <div class="ui-lang-btns">
+            <button class="ui-lang-btn active" data-lang="en">English</button>
+            <button class="ui-lang-btn" data-lang="hi">हिन्दी</button>
+            <button class="ui-lang-btn" data-lang="mr">मराठी</button>
+          </div>
+        </div>
+        <div class="badge" data-i18n="badge">Live Voice → Krutidev</div>
+        <h1 data-i18n="title_html">Voice to <span>Krutidev</span></h1>
+        <p class="subtitle" data-i18n="subtitle">
+          Speak — text will appear live automatically
+        </p>
+      </header>
+
+      <!-- Speech Language -->
+      <div class="card">
+        <div class="card-title" data-i18n="speech_lang_title">
+          Speech Language
+        </div>
+        <div class="lang-row">
+          <label
+            class="lang-label"
+            for="langSelect"
+            data-i18n="speech_lang_label"
+            >Dictation language:</label
+          >
+          <select id="langSelect">
+            <option value="mr-IN" selected>मराठी (mr-IN)</option>
+            <option value="hi-IN">हिन्दी (hi-IN)</option>
+          </select>
+        </div>
+        <p class="note" data-i18n="browser_note">
+          ⚠ Works on Chrome (Android/Desktop) or Safari iOS 14.5+
+        </p>
+      </div>
+
+      <!-- Microphone -->
+      <div class="card">
+        <div class="card-title" data-i18n="mic_title">Microphone</div>
+        <div class="mic-section">
+          <div class="mic-ring" id="micRing">
+            <button id="micBtn" aria-label="Start or stop recording">
+              <span id="micIcon">🎙</span>
+              <span id="micLabel" data-i18n="mic_start">Start Speaking</span>
+            </button>
+          </div>
+          <div class="status-row">
+            <div class="status-dot" id="statusDot"></div>
+            <span id="statusText" data-i18n="status_ready">Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Text -->
+      <div class="card">
+        <div class="card-title" data-i18n="live_text_title">Live Text</div>
+        <div class="output-grid">
+          <div class="output-box">
+            <div class="output-header">
+              <span class="output-label" data-i18n="unicode_label"
+                >Unicode (Devanagari)</span
+              >
+              <span class="tag">UTF-8</span>
+            </div>
+            <textarea
+              id="unicodeOutput"
+              class="output-text unicode-text"
+              data-i18n-placeholder="unicode_placeholder"
+              placeholder="Spoken text will appear here…"
+              spellcheck="false"
+            ></textarea>
+            <div class="stats-bar">
+              <span data-i18n="chars_label">Chars:</span>
+              <strong id="charCount">0</strong>
+              &nbsp;&nbsp;
+              <span data-i18n="words_label">Words:</span>
+              <strong id="wordCount">0</strong>
+            </div>
+          </div>
+
+          <div class="output-box">
+            <div class="output-header">
+              <span class="output-label">Krutidev 010</span>
+              <span class="tag">Font Encoded</span>
+            </div>
+            <textarea
+              id="krutidevOutput"
+              class="output-text kruti-text"
+              placeholder="Krutidev converted text…"
+              spellcheck="false"
+              readonly
+            ></textarea>
+            <p class="note" data-i18n="krutidev_note">
+              Install Kruti Dev 010 font to view correctly
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="card">
+        <div class="card-title" data-i18n="actions_title">Actions</div>
+        <div class="btn-row">
+          <button
+            class="btn btn-outline"
+            id="copyUnicodeBtn"
+            data-i18n="copy_unicode"
+          >
+            📋 Copy Unicode
+          </button>
+          <button
+            class="btn btn-primary"
+            id="copyKrutiBtn"
+            data-i18n="copy_kruti"
+          >
+            📋 Copy Krutidev
+          </button>
+          <button class="btn btn-ghost" id="downloadTxtBtn" data-i18n="dl_txt">
+            ⬇ TXT
+          </button>
+          <button
+            class="btn btn-ghost"
+            id="downloadDocxBtn"
+            data-i18n="dl_docx"
+          >
+            ⬇ DOCX
+          </button>
+          <button class="btn btn-danger" id="clearBtn" data-i18n="clear_all">
+            🗑 Clear All
+          </button>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="card">
+        <div class="card-title" data-i18n="info_title">Information</div>
+        <ul class="info-list">
+          <li data-i18n="info_1">
+            ✅ Speech recognition happens entirely in the browser — no audio is
+            sent to the server
+          </li>
+          <li data-i18n="info_2">
+            ✅ TXT/DOCX downloads are handled by the Flask backend
+          </li>
+          <li data-i18n="info_3">
+            ✅ Works on Android Chrome, iPhone Safari 14.5+, Desktop Chrome
+          </li>
+          <li data-i18n="info_4">
+            ⚠ Firefox does not support the Web Speech API
+          </li>
+        </ul>
+      </div>
+
+      <footer class="footer">
+        Voice to Krutidev &nbsp;•&nbsp; Web Speech API &nbsp;•&nbsp; Flask
+        &nbsp;•&nbsp; Render Ready
+      </footer>
+    </div>
+
+    <div id="alertBox" class="alert" role="alert" aria-live="polite"></div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
